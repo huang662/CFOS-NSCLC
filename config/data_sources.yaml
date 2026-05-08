@@ -1,0 +1,44 @@
+project: CFOS-NSCLC
+
+cohorts:
+  discovery:
+    gse_id: GSE40419
+  single_cell:
+    - GSE131907
+    - GSE117570
+
+filters:
+  min_junction_reads: 3
+  min_spanning_reads: 5
+  min_callers: 2
+  remove_readthrough: true
+  remove_paralog: true
+  remove_mitochondrial: true
+  remove_immunoglobulin: true
+
+urls:
+  geo:
+    gse40419_series_matrix: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40419/matrix/GSE40419_series_matrix.txt.gz"
+    gse131907_family_soft: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131907/soft/GSE131907_family.soft.gz"
+    gse117570_family_soft: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE117nnn/GSE117570/soft/GSE117570_family.soft.gz"
+  civic:
+    variants_tsv: "https://civicdb.org/downloads/nightly/nightly-VariantSummaries.tsv"
+    assertions_tsv: "https://civicdb.org/downloads/nightly/nightly-AssertionSummaries.tsv"
+  dgidb:
+    interactions_tsv: "https://www.dgidb.org/data/latest/interactions.tsv"
+    genes_tsv: "https://www.dgidb.org/data/latest/genes.tsv"
+  depmap:
+    model: "https://ndownloader.figshare.com/files/"
+    note: "DepMap file IDs change by release. Script will query portal metadata and download selected files when possible."
+  chimerdb:
+    homepage: "https://www.kobic.re.kr/chimerdb/download"
+    note: "Use kobic.re.kr download endpoint (ChimerDB4/ChimerKB/ChimerSeq)."
+  tumorfusions:
+    portal: "unavailable"
+    replacement_primary: "https://ccsm.uth.edu/FusionGDB/download.html"
+    replacement_secondary: "DepMap OmicsFusionFiltered + ChimerDB"
+    note: "TumorFusions site is unavailable; use FusionGDB replacement files and adopted manual-drop workflow."
+
+references:
+  gencode_gtf: "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_46/gencode.v46.annotation.gtf.gz"
+  hg38_fasta: "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_46/GRCh38.primary_assembly.genome.fa.gz"

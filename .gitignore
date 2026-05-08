@@ -1,0 +1,30 @@
+.DS_Store
+
+# Large local data and derived outputs
+data/
+results/figures/
+results/models/
+results/interim/
+results/logs/
+results/tables/
+
+# Keep manuscript code/docs, but exclude rendered figure assets
+results/manuscript/nature_ordered_assets/
+results/manuscript/nature_ordered_assets/figures/
+results/manuscript/nature_ordered_assets/tables/
+results/manuscript/ordered_assets/
+results/manuscript/ordered_assets/figures/
+results/manuscript/ordered_assets/tables/
+results/manuscript/png/
+results/manuscript/.Rhistory
+
+# Local tool source/builds
+tools/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Notebook checkpoints
+.ipynb_checkpoints/

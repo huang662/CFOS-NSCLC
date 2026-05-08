@@ -1,0 +1,23 @@
+name: cfos-nsclc
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - pyyaml
+  - requests
+  - xgboost
+  - lightgbm
+  - shap
+  - pysam
+  - samtools
+  - jq
+  - pip
+  - pip:
+      - pyarrow
