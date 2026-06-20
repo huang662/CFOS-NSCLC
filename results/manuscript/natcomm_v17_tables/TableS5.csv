@@ -1,0 +1,7 @@
+﻿Table S5. Five-layer feature engineering specification.
+Feature layer,Components,Weight,Range,Source
+A_structure,inframe + kinase_retained + dimerization,0.28 (0.35/0.40/0.25),"[0, 1]",Breakpoint + Pfam v35.0
+B_expression,gene3 expression,0.18,log2(TPM+1),CCLE expression
+C_tumor_specificity,log1p(tumor_rec) − log1p(normal_bg),0.20,log-scale,GSE40419 + FusionGDB
+D_functional,−CERES dependency,0.20,"[-1, 1]",DepMap CRISPR
+E_knowledge,CIViC + DGIdb flags,0.14,"{0, 1}",CIViC + DGIdb 4.0

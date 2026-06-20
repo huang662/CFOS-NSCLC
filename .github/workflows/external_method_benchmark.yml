@@ -1,0 +1,26 @@
+name: external-method-benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'workflow/external_benchmark/**'
+      - 'results/tables/cfos_ranked_with_fam.tsv'
+      - 'results/tables/patient_support_multilevel.tsv'
+jobs:
+  deepprior-input-and-container:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build DEEPrior container
+        run: docker build -f workflow/external_benchmark/Dockerfile.deepprior -t cfos-deepprior .
+      - name: Run DEEPrior on harmonized CFOS input
+        run: docker run --rm -v "$PWD:/workspace" cfos-deepprior "bash workflow/external_benchmark/run_deepprior_container.sh"
+      - name: Upload external benchmark artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-benchmark-artifacts
+          path: |
+            workflow/external_benchmark/deepprior_general_input.tsv
+            workflow/external_benchmark/deepprior_general_input_with_fusion_ids.tsv
+            results/tables/external_benchmark/**

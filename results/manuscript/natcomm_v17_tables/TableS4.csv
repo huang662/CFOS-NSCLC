@@ -1,0 +1,7 @@
+﻿Table S4. Recurrence-architecture phase-space quadrant summary.
+Quadrant,N fusions,Patient overlap,Support rate,p (Fisher)
+High recurrence / high architecture (canonical driver-like),10,6,60.0%,—
+Low recurrence / high architecture (overlooked candidate),81,24,29.6%,1.52×10⁻¹¹
+High recurrence / low architecture (artifact risk),177,2,1.1%,—
+Low recurrence / low architecture (background passenger),"2,176",12,0.55%,—
+Odds ratio (high-arch/low-rec vs high-rec/low-arch),—,—,OR=36.0,1.52×10⁻¹¹

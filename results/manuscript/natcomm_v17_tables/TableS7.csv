@@ -1,0 +1,13 @@
+﻿Table S7. Robustness and circularity analyses (knowledge/recurrence-free models).
+Model,Specification,AUC,Δ vs full,Note
+Full CFOS-final-gated,All features + gate,0.861,0.000,Reference
+Recurrence-only,No architecture,0.552,-0.310,Near random
+Architecture-only,A_structure only,0.829,-0.033,No ML required
+CFOS-rule gated (no ML),Rule + gate,0.852,-0.009,—
+Knowledge-free,No CIViC/DGIdb,0.852,-0.009,—
+Recurrence-free,No recurrence,0.849,-0.012,—
+Nested target leave-out,−ALK/ROS1/RET/NTRK/FGFR/MYCL/MYC (11 events),0.700,-0.161,99.1% retention
+Known driver removal,−9 known drivers,0.853,-0.008,99.0% retention
+Source holdout (no know.),No knowledge + no patient rec,0.706,-0.155,—
+Source holdout (strict),No knowledge + no rec + strict,0.510,-0.351,—
+Label permutation,"n=1,000",Z=+5.2,—,p<0.001

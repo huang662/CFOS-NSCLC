@@ -1,0 +1,57 @@
+FROM ubuntu:22.04
+
+LABEL maintainer="CFOS-NSCLC"
+LABEL description="STAR-Fusion + Arriba fusion calling environment for CFOS-NSCLC"
+
+# Prevent interactive prompts during package installation
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    wget \
+    curl \
+    ca-certificates \
+    openjdk-11-jre-headless \
+    libcurl4-openssl-dev \
+    libssl-dev \
+    zlib1g-dev \
+    libbz2-dev \
+    liblzma-dev \
+    libncurses5-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install STAR (2.7.11b)
+WORKDIR /opt
+RUN wget -q https://github.com/alexdobin/STAR/archive/2.7.11b.tar.gz \
+    && tar xzf 2.7.11b.tar.gz \
+    && cd STAR-2.7.11b/source \
+    && make STAR -j4 \
+    && cp STAR /usr/local/bin/ \
+    && cd /opt && rm -rf STAR-2.7.11b 2.7.11b.tar.gz
+
+# Install Arriba (2.5.1)
+RUN wget -q https://github.com/smithlabcode/arriba/releases/download/v2.5.1/arriba_v2.5.1.Linux_x86_64.tar.gz \
+    && tar xzf arriba_v2.5.1.Linux_x86_64.tar.gz -C /usr/local/bin/ \
+    && rm arriba_v2.5.1.Linux_x86_64.tar.gz
+
+# Install STAR-Fusion (v2.2.2)
+RUN wget -q https://github.com/FusionCatcher/STAR-Fusion/releases/download/v2.2.2/STAR-Fusion-v2.2.2.full.tar.gz \
+    && tar xzf STAR-Fusion-v2.2.2.full.tar.gz -C /opt/ \
+    && ln -s /opt/STAR-Fusion-v2.2.2/STAR-Fusion /usr/local/bin/STAR-Fusion \
+    && rm STAR-Fusion-v2.2.2.full.tar.gz
+
+# Install samtools
+RUN apt-get update && apt-get install -y --no-install-recommends samtools \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python3 and required packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-pip \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip3 install --no-cache-dir pandas numpy scipy scikit-learn matplotlib seaborn
+
+# Set working directory
+WORKDIR /data
+
+# Default command
+CMD ["bash"]

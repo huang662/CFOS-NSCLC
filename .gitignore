@@ -28,3 +28,81 @@ __pycache__/
 
 # Notebook checkpoints
 .ipynb_checkpoints/
+
+# Third-party tool copies (DEEPrior etc.)
+.tmp_deepprior/
+tmp/
+
+# Temporary working directory (TRAE sandbox)
+.trae-cn/
+
+# Old version manuscript drafts (keep only v17)
+results/manuscript/CFOS_NSCLC_v5_Final_Submission.docx
+results/manuscript/CFOS_NSCLC_v6_Final_Submission.docx
+results/manuscript/CFOS_NSCLC_v7_Final_Submission.docx
+results/manuscript/CFOS_NSCLC_v8_Final_Submission.docx
+results/manuscript/CFOS_NSCLC_v9_Final_Submission.docx
+results/manuscript/CFOS_NSCLC_v10_Final_Submission.docx
+results/manuscript/CFOS_NSCLC_v11_Final_Submission.docx
+results/manuscript/CFOS_NSCLC_v12_Final_Submission.docx
+results/manuscript/CFOS_NSCLC_v13_Final_Submission.docx
+results/manuscript/CFOS_NSCLC_v14_Final_Submission.docx
+results/manuscript/CFOS_NSCLC_v15_Final_Submission.docx
+results/manuscript/CFOS_NSCLC_Submission_Ready.docx
+results/manuscript/cfos_nsclc_v5_final.md
+results/manuscript/cfos_nsclc_v6_final.md
+results/manuscript/cfos_nsclc_v7_final.md
+results/manuscript/cfos_nsclc_v8_final.md
+results/manuscript/cfos_nsclc_v9_final.md
+results/manuscript/cfos_nsclc_v10_final.md
+results/manuscript/cfos_nsclc_v11_final.md
+results/manuscript/cfos_nsclc_v12_final.md
+results/manuscript/cfos_nsclc_v13_final.md
+results/manuscript/cfos_nsclc_v14_final.md
+results/manuscript/cfos_nsclc_v15_final.md
+results/manuscript/cfos_nsclc_v16_final_en.md
+results/manuscript/cfos_nsclc_v16_final_zh.md
+results/manuscript/cfos_nsclc_v16_update_patch.md
+results/manuscript/cfos_nsclc_v17_final_en.md
+results/manuscript/cfos_nsclc_v17_final_zh.md
+results/manuscript/cfos_nsclc_v17_npj_final_en.docx
+results/manuscript/cfos_nsclc_v17_npj_final_en.md
+results/manuscript/cfos_nsclc_v17_npj_final_zh.md
+
+# Old version fix scripts (keep only v17 master)
+fix_v15.py
+fix_v15_clean.py
+fix_v15_final.py
+apply_v15_fixes.py
+fix_manuscript.py
+fix_discussion.py
+final_cleanup.py
+clean_results.py
+gen_v8_docx.py
+gen_v11_docx.py
+gen_v14_docx.py
+gen_v15_docx.py
+run_chitar_validation.py
+
+# Old version iteration scripts (keep only v17 master)
+v8_npj_review.py
+v8b_repair.py
+v10_honest_cptac.py
+v11_methods_revision.py
+v12_ploc_honesty.py
+v13_validation_framework.py
+v14_final_independent.py
+v15_final_polish.py
+validate_v8.py
+
+# Old npo submission materials (superseded by natcomm v17)
+results/manuscript/npo_*
+results/manuscript/npj_reporting_summary.md
+results/manuscript/cfos_nsclc_manuscript_en_npo.md
+results/manuscript/cfos_nsclr_manuscript_en_npo.md
+results/manuscript/cfos_nsclc_final_submission.md
+results/manuscript/cfos_nsclc_manus*submission_ready.md
+results/manuscript/regenerate_extension_figures_nature.py
+
+# Backup files
+*.bak

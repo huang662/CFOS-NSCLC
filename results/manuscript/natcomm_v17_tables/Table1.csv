@@ -1,0 +1,9 @@
+﻿"Table 1. Architecture-gated ranking performance against TCGA LUAD/LUSC concordance endpoint (n=44 patient-supported fusions; 1,000 bootstrap iterations at gene-pair level)."
+Method,Architecture component,AUC (95% CI),Top-5% recovery (n / total),Top-5% enrichment,Notes
+Recurrence alone,No,0.5517 (0.4861-0.6234),4 / 44 (9.1%),1.4x,Near-random; statistical visibility only
+Architecture alone,Yes,0.8285 (0.7584-0.8971),25 / 44 (56.8%),8.1x,Three-component deterministic score
+"CFOS-rule (no ML, no gating)",Yes (no gate),0.7860 (0.7111-0.8610),21 / 44 (47.7%),6.8x,Pre-gate rule-based baseline
+CFOS-rule (gated),Yes (lambda_gate=0.5),0.8523 (0.7891-0.9156),28 / 44 (63.6%),11.4x,Rule-based with multiplicative gate
+CFOS-final-gated (no ML),Yes (lambda_gate=0.5),0.8524 (0.7891-0.9156),28 / 44 (63.6%),11.4x,"Multi-feature, ML-free, gated"
+"CFOS-final (non-gated, multi-feat, w/ ML)",No,0.7068 (0.6244-0.7891),13 / 44 (29.5%),4.0x,ML hurts without gating
+"CFOS-final-gated (multi-feat, w/ ML)",Yes (lambda_gate=0.5),0.8612 (0.7934-0.9299),30 / 44 (68.2%),13.65x,Reported method

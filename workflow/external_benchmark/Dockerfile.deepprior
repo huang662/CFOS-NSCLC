@@ -1,0 +1,11 @@
+FROM --platform=linux/amd64 continuumio/miniconda3:4.8.2
+SHELL ["/bin/bash", "-lc"]
+RUN apt-get update && apt-get install -y git build-essential wget && rm -rf /var/lib/apt/lists/*
+RUN conda create -y -n deepprior python=3.7.0 && conda clean -afy
+WORKDIR /opt
+RUN git clone --depth 1 https://github.com/bioinformatics-polito/DEEPrior.git
+WORKDIR /opt/DEEPrior
+RUN conda run -n deepprior python -m pip install --upgrade pip==20.3.4 setuptools==44.1.1 wheel==0.37.1
+RUN conda run -n deepprior python -m pip install -r requirements.txt
+WORKDIR /workspace
+ENTRYPOINT ["/bin/bash", "-lc"]

@@ -12,6 +12,20 @@ OUTF = ROOT / "results/figures"
 
 
 def fam_class(row: pd.Series) -> str:
+    """Assign Fusion Architecture Module (FAM) class 1–5.
+
+    The five-class FAM scheme is aligned with COSMIC Fusion, ChimerPub,
+    Latysheva & Babu (2016), and Stransky et al. (2014) fusion classifications
+    (see Supplementary Table S_fam_external_comparison for detailed mapping).
+
+    Classes:
+      1. Dimerization-driven kinase fusion (kinase + dimerization retained)
+      2. Promoter/kinase-activating fusion (kinase only, no dimerization)
+      3. Ligand-retaining or secreted fusion (NRG1 or ligand-domain evidence)
+      4. Amplification-associated oncogene fusion / Domain-truncation in-frame
+         non-kinase fusion (in-frame, non-kinase retained functional domain)
+      5. Likely passenger/read-through fusion (no retained driver architecture)
+    """
     f = str(row.get("fusion", ""))
     g5 = str(row.get("gene5", ""))
     g3 = str(row.get("gene3", ""))

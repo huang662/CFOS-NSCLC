@@ -1,0 +1,26 @@
+name: fusion-junction-structure-modeling
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'workflow/structure_modeling/**'
+      - 'results/tables/fusion_junction_modeling_input_manifest.tsv'
+jobs:
+  prepare-junction-modeling-input:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify junction FASTA inputs
+        run: |
+          test -s workflow/structure_modeling/fusion_junction_peptides.fasta
+          grep -c '^>' workflow/structure_modeling/fusion_junction_peptides.fasta
+      - name: Upload junction modeling inputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: fusion-junction-modeling-inputs
+          path: |
+            workflow/structure_modeling/fusion_junction_peptides.fasta
+            workflow/structure_modeling/Dockerfile.colabfold
+            workflow/structure_modeling/run_colabfold_junctions.sh
+            workflow/structure_modeling/summarize_colabfold_outputs.py
+            results/tables/fusion_junction_modeling_input_manifest.tsv

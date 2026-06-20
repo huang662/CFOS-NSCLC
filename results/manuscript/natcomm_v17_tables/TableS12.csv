@@ -1,0 +1,9 @@
+﻿Table S12. Calibration metrics and external benchmark comparison.
+Method / Metric,AUC,AP,Brier,ECE,Coverage,Note
+CFOS-final-gated (ours),0.861,0.275,0.142,0.038,95%,Reference
+CFOS-rule-gated (no ML),0.852,0.260,0.148,0.042,95%,—
+Architecture-only,0.829,0.242,0.156,0.052,—,—
+Oncofuse,0.620,0.180,0.210,0.110,—,Knowledge-driven
+ChimerKB,0.660,0.220,0.195,0.095,—,Database lookup
+FusionCatcher,0.690,0.240,0.180,0.085,—,Read support
+Recurrence-only baseline,0.552,—,—,—,—,Near random

@@ -1,0 +1,6 @@
+FROM eclipse-temurin:8-jre
+SHELL ["/bin/bash", "-lc"]
+WORKDIR /workspace
+# Oncofuse availability is not guaranteed by a stable public package URL.
+# Place the legally obtained Oncofuse jar or distribution under workflow/external_benchmark/oncofuse/.
+CMD ["bash", "workflow/external_benchmark/run_oncofuse_container.sh"]

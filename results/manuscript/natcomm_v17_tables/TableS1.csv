@@ -1,0 +1,12 @@
+﻿Table S1. Open data sources and manifest.
+Layer,Source,Records,Used as
+Discovery-prior,DepMap 24Q2 lung,"2,444 fusions",Feature construction
+Functional-context,GSE40419 NSCLC,164 patients (63 tumor + 101 normal),Patient expression validation
+Knowledge,CIViC v2024,"4,213 evidence records",Knowledge feature (E_knowledge)
+Druggability,DGIdb 4.0,"14,491 gene-drug interactions",Druggability feature
+Knowledge extension,FusionGDB TCGA LUAD/LUSC,"81,619 records / 3,787 pairs",Atlas expansion (validation only)
+External #1,COSMIC Fusion Census,36 lung fusions,Independent validation
+External #2,AACR Project GENIE BPC NSCLC,35 NSCLC fusions,Independent validation
+Drug sensitivity,PRISM 24Q2 (DepMap),"124,711 compounds x 1,457 models",Drug-target coherence
+Pathway annotation,MSigDB v7.5 / curated cancer,15 pathways x 200+ genes,Pathway convergence
+Survival,TCGA LUAD/LUSC clinical,"1,011 patients with OS",Survival proxy (Cox)

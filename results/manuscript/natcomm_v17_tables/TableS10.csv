@@ -1,0 +1,12 @@
+﻿Table S10. Pathway convergence (FE) and survival proxy (HR) for architecture-defined groups.
+Annotation,Group type,N patients,HR (Cox),p (chi²),95% CI
+Architecture supported (any),Arch+,—,0.753,0.278,0.45–1.26
+Dimerization/kinase fusions,FAM 1+2,7,0.360,0.100,0.11–1.18
+Promoter/kinase-activating,FAM 2,5,0.612,0.252,0.27–1.39
+Low-rec / High-arch,Phase 2,24,0.780,0.405,0.43–1.41
+Kinase fusion carriers,Any kinase,12,0.541,0.085,0.27–1.08
+MYC axis,Arch+ 3' targets,FE=2.26,<0.001,BH-FDR significant,—
+Oncogenic TFs,Arch+ 3' targets,FE=1.71,0.004,BH-FDR significant,—
+Hedgehog signaling,Arch+ 3' targets,FE=1.66,0.012,BH-FDR significant,—
+DNA damage response,Arch+ 3' targets,FE=1.18,0.043,BH-FDR significant,—
+Arch− 3' targets,Any pathway,<1.0,>0.5,No convergence,—
