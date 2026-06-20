@@ -1,9 +1,0 @@
-﻿Table S3. Representative case studies with feature decomposition.
-Fusion,A_struct,B_expr,D_func,CFOS-final,FAM class
-EML4--ALK,1.00,0.14,0.03,0.893,Dimerization-driven kinase fus
-SLC34A2--ROS1,1.00,0.03,-0.06,0.235,Dimerization-driven kinase fus
-RLF--MYCL,0.35,0.89,0.08,0.822,Domain-truncation/in-frame non
-NSD3--FGFR1,0.40,1.65,0.01,0.279,Promoter/kinase-activating fus
-PVT1--MYC,0.00,1.96,1.96,1.080,Likely passenger/read-through 
-CD44--PDHX,0.35,1.74,-0.02,0.921,Domain-truncation/in-frame non
-NCOR2--SCARB1,0.35,1.84,0.10,0.907,Domain-truncation/in-frame non
